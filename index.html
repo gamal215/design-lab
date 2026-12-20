@@ -29,6 +29,7 @@
     --fs:1;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;background:var(--paper);color:var(--ink);
@@ -47,9 +48,10 @@
   .bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .25s ease,box-shadow .25s ease}
   .bar.stuck{border-color:var(--line);box-shadow:0 6px 18px rgba(20,18,13,.05)}
   .bar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px}
-  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:calc(15px * var(--fs))}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:calc(15px * var(--fs));line-height:1.2}
+  .brand .t{display:flex;flex-direction:column;gap:1px;min-width:0}
   .mark{width:32px;height:32px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-size:18px;line-height:1}
-  .brand small{display:block;font-weight:600;color:var(--muted);font-size:11px;line-height:1.1;margin-top:-2px}
+  .brand small{display:block;font-weight:600;color:var(--muted);font-size:11px;line-height:1.2;margin:0;white-space:nowrap}
   .tools{display:flex;gap:6px}
   .icon-btn{
     width:44px;height:44px;display:grid;place-items:center;border-radius:14px;
@@ -91,12 +93,18 @@
             mask-image:radial-gradient(70% 60% at 80% 0%,#000,transparent 75%);
   }
   .hero-panel > *{position:relative;z-index:1}
+  .hero-panel .wm{display:none}
+  @media(min-width:620px){
+    .hero-panel{padding:30px 28px 22px}
+    .hero-panel .wm{display:block;position:absolute;inset-inline-start:14px;inset-block-end:2px;z-index:0;
+      font-family:var(--font-display);font-weight:800;font-size:176px;line-height:.76;color:rgba(232,65,44,.10);
+      pointer-events:none;user-select:none}
+  }
   .eyebrow{display:flex;align-items:center;gap:8px;margin:0;font-size:calc(12.5px * var(--fs));font-weight:600;color:var(--muted)}
   .eyebrow .live{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
   h1{
     font-family:var(--font-display);font-weight:800;
-    font-size:clamp(40px,12.5vw,64px);line-height:1.02;margin:.28em 0 .18em;
-    letter-spacing:0;
+    font-size:clamp(34px,10.5vw,58px);line-height:1.22;margin:.24em 0 .2em;
   }
   h1 em{font-style:normal;color:var(--accent)}
   .lede{margin:0;color:var(--muted);font-size:calc(15.5px * var(--fs));max-width:34ch}
@@ -135,7 +143,7 @@
   .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 
   /* ---------- section heads ---------- */
-  section{margin-top:34px}
+  section{margin-top:34px;scroll-margin-top:78px}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
   h2{font-family:var(--font-display);font-weight:700;font-size:calc(24px * var(--fs));margin:0;line-height:1.2}
   .sec-head a{font-size:calc(13.5px * var(--fs));font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap}
@@ -172,8 +180,11 @@
   .ring circle{fill:none;stroke-width:4}
   .ring .bg{stroke:rgba(255,255,255,.18)}
   .ring .fg{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
-  .qtext{font-family:var(--font-display);font-weight:700;font-size:calc(20px * var(--fs));margin:14px 0 4px;line-height:1.35}
-  .qsub{margin:0 0 16px;color:rgba(255,255,255,.68);font-size:calc(13px * var(--fs))}
+  .qtext{font-family:var(--font-display);font-weight:700;font-size:calc(19px * var(--fs));margin:14px 0 2px;line-height:1.45;color:rgba(255,255,255,.94)}
+  .expr{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0 8px}
+  .tok{display:inline-flex;align-items:center;justify-content:center;min-width:66px;min-height:66px;padding:6px 12px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+  .tok.op{min-width:0;min-height:0;padding:0;border:0;background:none;color:rgba(255,255,255,.5);font-family:var(--font-display);font-size:28px;font-weight:700;line-height:1}
+  .qsub{margin:6px 0 14px;color:rgba(255,255,255,.68);font-size:calc(13px * var(--fs))}
   .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .ans{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
@@ -183,9 +194,9 @@
   }
   .ans:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.4);transform:translateY(-1px)}
   .ans[disabled]{cursor:default;opacity:.9}
-  .frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-family:var(--font-display);font-size:26px;font-weight:700}
-  .frac i{display:block;width:100%;border-top:2px solid currentColor;margin:3px 0;font-style:normal;font-size:0;line-height:0}
-  .frac b{font-weight:700}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.06;font-family:var(--font-display);font-size:26px;font-weight:700;vertical-align:middle}
+  .frac b{display:block;font-weight:700;padding:0 3px}
+  .frac i{display:block;width:100%;height:2px;background:currentColor;border:0;margin:3px 0;font-size:0;line-height:0}
   .ans .lbl{font-size:11.5px;color:rgba(255,255,255,.6);font-weight:600}
   .ans.correct{background:var(--good);border-color:var(--good)}
   .ans.wrong{background:rgba(180,55,31,.9);border-color:var(--bad)}
@@ -260,7 +271,7 @@
   <div class="wrap bar-in">
     <div class="brand">
       <span class="mark" aria-hidden="true">ك</span>
-      <span>درس نموذجي<small>رياضيات · الصف الثالث</small></span>
+      <span class="t"><span>درس نموذجي</span><small>رياضيات · الصف الثالث</small></span>
     </div>
     <div class="tools">
       <button class="icon-btn" id="fontBtn" aria-label="تكبير الخط" aria-pressed="false" title="تكبير الخط">
@@ -284,6 +295,7 @@
       </a>
 
       <div class="hero-panel">
+        <span class="wm" aria-hidden="true">٣/٤</span>
         <p class="eyebrow"><span class="live" aria-hidden="true"></span> درس جديد · كسور · ٣ دقايق</p>
         <h1>الكسور:<br>مين <em>أكبر؟</em></h1>
         <p class="lede">درس واحد، ٧ تمارين قصيرة، وكل تمرين بيصحّح نفسه ويقولك ليه.</p>
@@ -357,19 +369,11 @@
         </div>
       </div>
 
-      <p class="qtext" id="qtext">أيّهم أكبر: <span class="frac" style="font-size:20px"><b>٣</b><i></i><b>٤</b></span> ولا <span class="frac" style="font-size:20px"><b>٥</b><i></i><b>٨</b></span>؟</p>
+      <p class="qtext" id="qtext">أيّهم أكبر؟</p>
+      <div class="expr" id="expr"></div>
       <p class="qsub" id="qsub">اضغط على الإجابة اللي تفتكرها صح.</p>
 
-      <div class="answers" id="answers">
-        <button class="ans" data-ok="true" type="button">
-          <span class="frac"><b>٣</b><i></i><b>٤</b></span>
-          <span class="lbl">تلاتة أرباع</span>
-        </button>
-        <button class="ans" data-ok="false" type="button">
-          <span class="frac"><b>٥</b><i></i><b>٨</b></span>
-          <span class="lbl">خمسة أثمان</span>
-        </button>
-      </div>
+      <div class="answers" id="answers"></div>
 
       <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
 
@@ -466,33 +470,36 @@
   /* quiz */
   var QS=[
     {
-      html:'أيّهم أكبر: <span class="frac" style="font-size:20px"><b>٣</b><i></i><b>٤</b></span> ولا <span class="frac" style="font-size:20px"><b>٥</b><i></i><b>٨</b></span>؟',
+      prompt:"أيّهم أكبر؟",
+      expr:[F(["٣","٤"]),OP("؟"),F(["٥","٨"])],
       answers:[{f:["٣","٤"],lbl:"تلاتة أرباع",ok:true},{f:["٥","٨"],lbl:"خمسة أثمان",ok:false}],
-      why:'٣/٤ = ٦/٨، و٦ أكبر من ٥. عشان كده ٣/٤ هي الأكبر.'
+      why:"٣/٤ = ٦/٨، و٦ أكبر من ٥. عشان كده ٣/٤ هي الأكبر."
     },
     {
-      html:'<span class="frac" style="font-size:20px"><b>١</b><i></i><b>٢</b></span> + <span class="frac" style="font-size:20px"><b>١</b><i></i><b>٤</b></span> = كام؟',
+      prompt:"كام الناتج؟",
+      expr:[F(["١","٢"]),OP("+"),F(["١","٤"]),OP("="),OP("؟")],
       answers:[{f:["٣","٤"],lbl:"تلاتة أرباع",ok:true},{f:["٢","٦"],lbl:"اتنين ستات",ok:false}],
-      why:'نوحّد المقام: ١/٢ = ٢/٤، وبعدها ٢/٤ + ١/٤ = ٣/٤. المقام مبيتجمعش.'
+      why:"نوحّد المقام: ١/٢ = ٢/٤، وبعدها ٢/٤ + ١/٤ = ٣/٤. المقام مبيتجمعش."
     }
   ];
+  var TOTAL=7;
   var qi=0,answered=false,done=0;
   var answersEl=$("#answers"),feedbackEl=$("#feedback"),nextBtn=$("#nextBtn");
 
-  function fracHTML(f){
-    return '<span class="frac"><b>'+f[0]+'</b><i></i><b>'+f[1]+'</b></span>';
-  }
+  function F(f){return '<span class="tok"><span class="frac"><b>'+f[0]+'</b><i></i><b>'+f[1]+'</b></span></span>'}
+  function OP(v){return '<span class="tok op" aria-hidden="true">'+v+'</span>'}
   function render(){
     var q=QS[qi];answered=false;
-    $("#qtext").innerHTML=q.html;
+    $("#qtext").textContent=q.prompt;
+    $("#expr").innerHTML=q.expr.join("");
     $("#qsub").textContent="اضغط على الإجابة اللي تفتكرها صح.";
     feedbackEl.textContent="";
     nextBtn.hidden=true;
     answersEl.innerHTML=q.answers.map(function(a){
-      return '<button class="ans" type="button" data-ok="'+a.ok+'">'+fracHTML(a.f)+'<span class="lbl">'+a.lbl+'</span></button>';
+      return '<button class="ans" type="button" data-ok="'+a.ok+'"><span class="frac"><b>'+a.f[0]+'</b><i></i><b>'+a.f[1]+'</b></span><span class="lbl">'+a.lbl+'</span></button>';
     }).join("");
     [].slice.call(answersEl.children).forEach(function(b){b.addEventListener("click",pick)});
-    $("#qcount").textContent=ar(qi+1)+" من "+ar(QS.length*0+7);
+    $("#qcount").textContent=ar(qi+1)+" من "+ar(TOTAL);
   }
   function ar(n){
     return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]});
@@ -508,10 +515,10 @@
     if(!ok)btn.classList.add("wrong");
     feedbackEl.innerHTML=(ok?"<b>صح.</b> ":"<b>قريب.</b> ")+QS[qi].why;
     if(ok)done++;
-    var total=7,pct=Math.min(done/total,1);
+    var pct=Math.min(done/TOTAL,1);
     $("#barFill").style.width=Math.max(14,pct*100)+"%";
-    $("#ringFg").setAttribute("stroke-dashoffset",String(94.2*(1-Math.min((qi+1)/QS.length,1))));
-    $("#dockText").textContent="خلصت "+ar(done)+" من "+ar(total)+" تمارين";
+    $("#ringFg").setAttribute("stroke-dashoffset",String(94.2*(1-Math.min((qi+1)/TOTAL,1))));
+    $("#dockText").textContent="خلصت "+ar(done)+" من "+ar(TOTAL)+" تمارين";
     if(qi<QS.length-1){nextBtn.hidden=false}else{
       nextBtn.hidden=false;nextBtn.textContent="شوف الدرس كله";
     }
