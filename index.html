@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>الكسور: مين أكبر؟ — صفحة تجربة تصميم</title>
+<meta name="description" content="صفحة درس تجريبية بالعربي: تصميم يطبّق أفكار من مواقع إلهام عالمية على درس رياضيات للصف الثالث.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F0EA;
+    --surface:#FFFFFF;
+    --ink:#14120D;
+    --muted:#6C665B;
+    --line:rgba(20,18,13,.13);
+    --accent:#E8412C;
+    --accent-soft:#FDE7E2;
+    --good:#0E7C5A;
+    --good-soft:#E2F3EC;
+    --bad:#B4371F;
+    --bad-soft:#FBE6E0;
+    --radius:26px;
+    --shadow:0 1px 2px rgba(20,18,13,.05),0 10px 30px rgba(20,18,13,.06);
+    --font-display:"Baloo Bhaijaan 2","Cairo",system-ui,sans-serif;
+    --font-body:"Cairo",system-ui,sans-serif;
+    --fs:1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--font-body);font-size:calc(16px * var(--fs));line-height:1.65;
+    padding-bottom:calc(104px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 16px}
+  .skip{position:absolute;inset-inline-start:-9999px}
+  .skip:focus{inset-inline-start:12px;top:12px;background:#fff;padding:10px 14px;z-index:50;border-radius:10px}
+
+  /* ---------- top bar ---------- */
+  .bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .25s ease,box-shadow .25s ease}
+  .bar.stuck{border-color:var(--line);box-shadow:0 6px 18px rgba(20,18,13,.05)}
+  .bar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:calc(15px * var(--fs))}
+  .mark{width:32px;height:32px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-size:18px;line-height:1}
+  .brand small{display:block;font-weight:600;color:var(--muted);font-size:11px;line-height:1.1;margin-top:-2px}
+  .tools{display:flex;gap:6px}
+  .icon-btn{
+    width:44px;height:44px;display:grid;place-items:center;border-radius:14px;
+    background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;
+    transition:transform .18s ease,background .18s ease,border-color .18s ease;
+  }
+  .icon-btn:hover{background:#fff;border-color:rgba(20,18,13,.25)}
+  .icon-btn:hover svg{transform:rotate(-8deg) scale(1.08)}
+  .icon-btn svg{transition:transform .22s cubic-bezier(.2,.7,.3,1.2);width:20px;height:20px}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:14px}
+  .pill-new{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px 8px 12px;
+    font-size:calc(13px * var(--fs));font-weight:600;line-height:1.2;
+    transition:transform .18s ease;
+  }
+  .pill-new:hover{transform:translateY(-1px)}
+  .pill-new .dot{width:7px;height:7px;border-radius:50%;background:#7BE495;box-shadow:0 0 0 4px rgba(123,228,149,.18)}
+  .pill-new .ar{transition:transform .18s ease}
+  .pill-new:hover .ar{transform:translateX(-3px)}
+
+  .hero-panel{
+    position:relative;margin-top:14px;padding:24px 18px 18px;border-radius:var(--radius);
+    background:
+      radial-gradient(120% 90% at 100% 0%,rgba(232,65,44,.10),transparent 55%),
+      radial-gradient(80% 70% at 0% 100%,rgba(14,124,90,.08),transparent 60%),
+      var(--surface);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .hero-panel::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:44px 44px;opacity:.28;
+    -webkit-mask-image:radial-gradient(70% 60% at 80% 0%,#000,transparent 75%);
+            mask-image:radial-gradient(70% 60% at 80% 0%,#000,transparent 75%);
+  }
+  .hero-panel > *{position:relative;z-index:1}
+  .eyebrow{display:flex;align-items:center;gap:8px;margin:0;font-size:calc(12.5px * var(--fs));font-weight:600;color:var(--muted)}
+  .eyebrow .live{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  h1{
+    font-family:var(--font-display);font-weight:800;
+    font-size:clamp(40px,12.5vw,64px);line-height:1.02;margin:.28em 0 .18em;
+    letter-spacing:0;
+  }
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{margin:0;color:var(--muted);font-size:calc(15.5px * var(--fs));max-width:34ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:0 22px;border-radius:999px;border:1px solid transparent;
+    font-family:var(--font-body);font-size:calc(15px * var(--fs));font-weight:700;
+    text-decoration:none;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(232,65,44,.28)}
+  .btn-primary:hover{box-shadow:0 10px 26px rgba(232,65,44,.36);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{background:#fff;border-color:rgba(20,18,13,.26)}
+  .btn svg{width:18px;height:18px}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 0;padding:14px 0 0;
+    border-top:1px solid var(--line);gap:4px;
+  }
+  .stats div{padding:0 6px;border-inline-end:1px solid var(--line)}
+  .stats div:last-child{border:0}
+  .stats dt{font-size:calc(10.5px * var(--fs));color:var(--muted);font-weight:600;margin:0}
+  .stats dd{margin:2px 0 0;font-family:var(--font-display);font-weight:700;font-size:calc(17px * var(--fs));line-height:1.15}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none;-ms-overflow-style:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;
+    border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;
+    font-size:calc(13.5px * var(--fs));font-weight:600;color:var(--ink);
+    transition:background .16s ease,border-color .16s ease,transform .16s ease;
+  }
+  .chip:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-1px)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* ---------- section heads ---------- */
+  section{margin-top:34px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+  h2{font-family:var(--font-display);font-weight:700;font-size:calc(24px * var(--fs));margin:0;line-height:1.2}
+  .sec-head a{font-size:calc(13.5px * var(--fs));font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap}
+  .sec-head a:hover{color:var(--ink)}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+  .card{
+    position:relative;display:block;text-decoration:none;background:var(--surface);
+    border:1px solid var(--line);border-radius:20px;padding:18px 16px;min-height:132px;
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:rgba(20,18,13,.22)}
+  .card .num{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--muted)}
+  .card h3{font-family:var(--font-display);font-weight:700;font-size:calc(19px * var(--fs));margin:6px 0 4px;line-height:1.25}
+  .card p{margin:0;color:var(--muted);font-size:calc(13.5px * var(--fs));max-width:26ch}
+  .card .go{
+    position:absolute;inset-block-end:14px;inset-inline-start:14px;width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);
+    transition:background .2s ease,color .2s ease,transform .2s ease;
+  }
+  .card:hover .go{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateX(-3px)}
+  .card .go svg{width:16px;height:16px}
+
+  /* ---------- quiz ---------- */
+  .quiz{background:var(--ink);color:#fff;border-radius:var(--radius);padding:22px 18px;position:relative;overflow:hidden}
+  .quiz::before{content:"";position:absolute;inset-block-start:-40%;inset-inline-end:-20%;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(232,65,44,.55),transparent 70%);filter:blur(10px)}
+  .quiz > *{position:relative;z-index:1}
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .quiz h2{color:#fff;font-size:calc(21px * var(--fs))}
+  .qmeta{display:flex;align-items:center;gap:8px;font-size:calc(12px * var(--fs));color:rgba(255,255,255,.72);font-weight:600}
+  .ring{width:30px;height:30px;flex:0 0 auto;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:4}
+  .ring .bg{stroke:rgba(255,255,255,.18)}
+  .ring .fg{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+  .qtext{font-family:var(--font-display);font-weight:700;font-size:calc(20px * var(--fs));margin:14px 0 4px;line-height:1.35}
+  .qsub{margin:0 0 16px;color:rgba(255,255,255,.68);font-size:calc(13px * var(--fs))}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ans{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    min-height:96px;border-radius:18px;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.18);color:#fff;cursor:pointer;
+    font-family:var(--font-body);transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .ans:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.4);transform:translateY(-1px)}
+  .ans[disabled]{cursor:default;opacity:.9}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-family:var(--font-display);font-size:26px;font-weight:700}
+  .frac i{display:block;width:100%;border-top:2px solid currentColor;margin:3px 0;font-style:normal;font-size:0;line-height:0}
+  .frac b{font-weight:700}
+  .ans .lbl{font-size:11.5px;color:rgba(255,255,255,.6);font-weight:600}
+  .ans.correct{background:var(--good);border-color:var(--good)}
+  .ans.wrong{background:rgba(180,55,31,.9);border-color:var(--bad)}
+  .feedback{margin:14px 0 0;font-size:calc(14px * var(--fs));min-height:1.6em;color:rgba(255,255,255,.9)}
+  .feedback b{color:#fff}
+  .quiz-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .quiz .btn-ghost{border-color:rgba(255,255,255,.28);color:#fff}
+  .quiz .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .quiz .btn-primary{background:#fff;color:var(--ink);box-shadow:none}
+  .quiz .btn-primary:hover{background:#fff;transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+
+  /* ---------- ask ---------- */
+  .ask{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px}
+  .ask h2{font-size:calc(20px * var(--fs))}
+  .ask p.sub{margin:4px 0 14px;color:var(--muted);font-size:calc(13.5px * var(--fs))}
+  .askbox{position:relative;padding:2px;border-radius:18px;background:linear-gradient(100deg,#E8412C,#F0A03C,#0E7C5A,#E8412C);background-size:280% 100%;animation:glow 9s linear infinite}
+  @keyframes glow{to{background-position:280% 0}}
+  .askbox-inner{display:flex;gap:8px;align-items:center;background:#fff;border-radius:16px;padding:6px 6px 6px 6px}
+  .askbox input{
+    flex:1 1 auto;min-width:0;border:0;background:transparent;padding:12px 10px;
+    font-family:var(--font-body);font-size:calc(15px * var(--fs));color:var(--ink);
+  }
+  .askbox input::placeholder{color:#9A948A}
+  .askbox input:focus{outline:none}
+  .askbox button{
+    flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--ink);color:#fff;
+    font-family:var(--font-body);font-weight:700;font-size:calc(14px * var(--fs));cursor:pointer;transition:transform .16s ease,background .16s ease;
+  }
+  .askbox button:hover{transform:translateY(-1px);background:#000}
+  .sugs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .sug{height:36px;padding:0 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-family:var(--font-body);font-size:calc(12.5px * var(--fs));font-weight:600;color:var(--ink);cursor:pointer;transition:background .16s ease}
+  .sug:hover{background:var(--accent-soft);border-color:rgba(232,65,44,.35)}
+  .mylist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .mylist li{display:flex;gap:8px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:calc(13.5px * var(--fs))}
+  .mylist svg{flex:0 0 auto;width:16px;height:16px;margin-top:3px;color:var(--accent)}
+  .empty-note{color:var(--muted);font-size:calc(12.5px * var(--fs));margin:12px 0 0}
+
+  /* ---------- footer + dock ---------- */
+  footer{margin:40px 0 10px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:calc(12.5px * var(--fs));display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+  .dock{
+    position:fixed;inset-inline:0;inset-block-end:0;z-index:40;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+  }
+  .dock-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .dock .prog{flex:1 1 auto;min-width:0}
+  .dock .prog span{display:block;font-size:calc(11.5px * var(--fs));color:var(--muted);font-weight:600}
+  .bar-track{height:6px;border-radius:99px;background:rgba(20,18,13,.1);margin-top:6px;overflow:hidden}
+  .bar-fill{height:100%;width:14%;border-radius:99px;background:var(--accent);transition:width .5s cubic-bezier(.2,.7,.3,1)}
+  .dock .btn{flex:0 0 auto;min-height:48px;padding:0 20px}
+
+  .toast{
+    position:fixed;inset-block-end:calc(84px + env(safe-area-inset-bottom));inset-inline:0;margin:auto;
+    width:max-content;max-width:88vw;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;
+    font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease;pointer-events:none;z-index:60;
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الدرس</a>
+
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">ك</span>
+      <span>درس نموذجي<small>رياضيات · الصف الثالث</small></span>
+    </div>
+    <div class="tools">
+      <button class="icon-btn" id="fontBtn" aria-label="تكبير الخط" aria-pressed="false" title="تكبير الخط">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 9.5 5 15 19"/><path d="M6.2 14.4h6.6"/><path d="M17.5 19v-6"/><path d="M14.5 16h6"/></svg>
+      </button>
+      <button class="icon-btn" id="shareBtn" aria-label="انسخ رابط الدرس" title="انسخ رابط الدرس">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <section class="hero" style="margin-top:0">
+      <a class="pill-new" href="#cards">
+        <span class="dot" aria-hidden="true"></span>
+        ٤ دروس جديدة هذا الأسبوع
+        <span class="ar" aria-hidden="true">←</span>
+      </a>
+
+      <div class="hero-panel">
+        <p class="eyebrow"><span class="live" aria-hidden="true"></span> درس جديد · كسور · ٣ دقايق</p>
+        <h1>الكسور:<br>مين <em>أكبر؟</em></h1>
+        <p class="lede">درس واحد، ٧ تمارين قصيرة، وكل تمرين بيصحّح نفسه ويقولك ليه.</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#q1">
+            ابدأ التمرين الأول
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#cards">شوف الدرس كله</a>
+        </div>
+
+        <dl class="stats">
+          <div><dt>تمارين</dt><dd>٧</dd></div>
+          <div><dt>أمثلة</dt><dd>٤</dd></div>
+          <div><dt>دقايق</dt><dd>٣</dd></div>
+          <div><dt>شهادة</dt><dd>في الآخر</dd></div>
+        </dl>
+      </div>
+
+      <div class="chips" id="chips" role="group" aria-label="أجزاء الدرس">
+        <button class="chip" aria-pressed="true">كسور متساوية</button>
+        <button class="chip" aria-pressed="false">مقارنة</button>
+        <button class="chip" aria-pressed="false">جمع بسيط</button>
+        <button class="chip" aria-pressed="false">اختبار سريع</button>
+      </div>
+    </section>
+
+    <section id="cards">
+      <div class="sec-head">
+        <h2>اللي جوّه الدرس</h2>
+        <a href="#q1">ابدأ من الأول ←</a>
+      </div>
+      <div class="grid">
+        <a class="card reveal" href="#q1">
+          <span class="num">٠١</span>
+          <h3>إيه معنى الكسر؟</h3>
+          <p>البسط والمقام على بيتزا واحدة.</p>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span>
+        </a>
+        <a class="card reveal" href="#q1">
+          <span class="num">٠٢</span>
+          <h3>مين أكبر؟</h3>
+          <p>نوحّد المقام الأول، وبعدها نقارن.</p>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span>
+        </a>
+        <a class="card reveal" href="#q1">
+          <span class="num">٠٣</span>
+          <h3>كسور متساوية</h3>
+          <p>٢/٤ هي نفسها ١/٢ بالظبط.</p>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span>
+        </a>
+        <a class="card reveal" href="#q1">
+          <span class="num">٠٤</span>
+          <h3>جمع بسيط</h3>
+          <p>نفس المقام؟ اجمع البسط وخلّي المقام.</p>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="quiz reveal" id="q1" aria-labelledby="qTitle">
+      <div class="quiz-top">
+        <h2 id="qTitle">جرّب واحدة</h2>
+        <div class="qmeta">
+          <span id="qcount">١ من ٧</span>
+          <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
+            <circle class="bg" cx="18" cy="18" r="15"/>
+            <circle class="fg" id="ringFg" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="80.7"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="qtext" id="qtext">أيّهم أكبر: <span class="frac" style="font-size:20px"><b>٣</b><i></i><b>٤</b></span> ولا <span class="frac" style="font-size:20px"><b>٥</b><i></i><b>٨</b></span>؟</p>
+      <p class="qsub" id="qsub">اضغط على الإجابة اللي تفتكرها صح.</p>
+
+      <div class="answers" id="answers">
+        <button class="ans" data-ok="true" type="button">
+          <span class="frac"><b>٣</b><i></i><b>٤</b></span>
+          <span class="lbl">تلاتة أرباع</span>
+        </button>
+        <button class="ans" data-ok="false" type="button">
+          <span class="frac"><b>٥</b><i></i><b>٨</b></span>
+          <span class="lbl">خمسة أثمان</span>
+        </button>
+      </div>
+
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+      <div class="quiz-actions">
+        <button class="btn btn-primary" id="nextBtn" type="button" hidden>التمرين اللي بعده</button>
+        <a class="btn btn-ghost" href="#ask">سؤال؟ اكتبه هنا</a>
+      </div>
+    </section>
+
+    <section class="ask reveal" id="ask">
+      <h2>سؤال مش فاهمه؟</h2>
+      <p class="sub">اكتبه هنا وهيتحفظ على جهازك، وترجع له وقت المراجعة.</p>
+
+      <form class="askbox" id="askForm">
+        <div class="askbox-inner">
+          <label for="askInput" class="skip">اكتب سؤالك</label>
+          <input id="askInput" type="text" placeholder="مثال: ليه ٢/٤ = ١/٢؟" autocomplete="off">
+          <button type="submit">احفظ</button>
+        </div>
+      </form>
+
+      <div class="sugs" id="sugs">
+        <button class="sug" type="button">ليه نوحّد المقام؟</button>
+        <button class="sug" type="button">إزاي أعرف الكسر الأكبر بسرعة؟</button>
+        <button class="sug" type="button">الكسر بيطلع من إيه؟</button>
+      </div>
+
+      <ul class="mylist" id="mylist"></ul>
+      <p class="empty-note" id="emptyNote">لسه مفيش أسئلة محفوظة.</p>
+    </section>
+
+    <footer>
+      <span>© جمال أيمن</span>
+      <span>صفحة تجربة تصميم — مش جزء من أي مشروع.</span>
+    </footer>
+  </div>
+</main>
+
+<div class="dock">
+  <div class="dock-in">
+    <div class="prog">
+      <span id="dockText">خلصت ٠ من ٧ تمارين</span>
+      <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+    <a class="btn btn-primary" href="#q1" id="dockCta">كمّل الدرس</a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s){return document.querySelector(s)};
+
+  /* sticky bar shadow */
+  var bar=$("#bar");
+  var onScroll=function(){bar.classList.toggle("stuck",window.scrollY>6)};
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  /* font size toggle */
+  var fontBtn=$("#fontBtn"),big=false;
+  fontBtn.addEventListener("click",function(){
+    big=!big;
+    document.documentElement.style.setProperty("--fs",big?"1.12":"1");
+    fontBtn.setAttribute("aria-pressed",String(big));
+    fontBtn.setAttribute("aria-label",big?"رجّع الخط لحجمه":"تكبير الخط");
+    toast(big?"الخط بقى أكبر":"الخط رجع لحجمه");
+  });
+
+  /* share */
+  $("#shareBtn").addEventListener("click",function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast("الرابط اتنسخ")},function(){toast("مش قادر أنسخ الرابط")});
+    } else {toast("الرابط في شريط العنوان فوق")}
+  });
+
+  var toastEl=$("#toast"),toastT;
+  function toast(msg){
+    toastEl.textContent=msg;toastEl.classList.add("show");
+    clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show")},2200);
+  }
+
+  /* chips */
+  var chips=[].slice.call(document.querySelectorAll(".chip"));
+  chips.forEach(function(c){
+    c.addEventListener("click",function(){
+      chips.forEach(function(x){x.setAttribute("aria-pressed","false")});
+      c.setAttribute("aria-pressed","true");
+    });
+  });
+
+  /* quiz */
+  var QS=[
+    {
+      html:'أيّهم أكبر: <span class="frac" style="font-size:20px"><b>٣</b><i></i><b>٤</b></span> ولا <span class="frac" style="font-size:20px"><b>٥</b><i></i><b>٨</b></span>؟',
+      answers:[{f:["٣","٤"],lbl:"تلاتة أرباع",ok:true},{f:["٥","٨"],lbl:"خمسة أثمان",ok:false}],
+      why:'٣/٤ = ٦/٨، و٦ أكبر من ٥. عشان كده ٣/٤ هي الأكبر.'
+    },
+    {
+      html:'<span class="frac" style="font-size:20px"><b>١</b><i></i><b>٢</b></span> + <span class="frac" style="font-size:20px"><b>١</b><i></i><b>٤</b></span> = كام؟',
+      answers:[{f:["٣","٤"],lbl:"تلاتة أرباع",ok:true},{f:["٢","٦"],lbl:"اتنين ستات",ok:false}],
+      why:'نوحّد المقام: ١/٢ = ٢/٤، وبعدها ٢/٤ + ١/٤ = ٣/٤. المقام مبيتجمعش.'
+    }
+  ];
+  var qi=0,answered=false,done=0;
+  var answersEl=$("#answers"),feedbackEl=$("#feedback"),nextBtn=$("#nextBtn");
+
+  function fracHTML(f){
+    return '<span class="frac"><b>'+f[0]+'</b><i></i><b>'+f[1]+'</b></span>';
+  }
+  function render(){
+    var q=QS[qi];answered=false;
+    $("#qtext").innerHTML=q.html;
+    $("#qsub").textContent="اضغط على الإجابة اللي تفتكرها صح.";
+    feedbackEl.textContent="";
+    nextBtn.hidden=true;
+    answersEl.innerHTML=q.answers.map(function(a){
+      return '<button class="ans" type="button" data-ok="'+a.ok+'">'+fracHTML(a.f)+'<span class="lbl">'+a.lbl+'</span></button>';
+    }).join("");
+    [].slice.call(answersEl.children).forEach(function(b){b.addEventListener("click",pick)});
+    $("#qcount").textContent=ar(qi+1)+" من "+ar(QS.length*0+7);
+  }
+  function ar(n){
+    return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]});
+  }
+  function pick(e){
+    if(answered)return;
+    answered=true;
+    var btn=e.currentTarget,ok=btn.dataset.ok==="true";
+    [].slice.call(answersEl.children).forEach(function(b){
+      b.disabled=true;
+      if(b.dataset.ok==="true")b.classList.add("correct");
+    });
+    if(!ok)btn.classList.add("wrong");
+    feedbackEl.innerHTML=(ok?"<b>صح.</b> ":"<b>قريب.</b> ")+QS[qi].why;
+    if(ok)done++;
+    var total=7,pct=Math.min(done/total,1);
+    $("#barFill").style.width=Math.max(14,pct*100)+"%";
+    $("#ringFg").setAttribute("stroke-dashoffset",String(94.2*(1-Math.min((qi+1)/QS.length,1))));
+    $("#dockText").textContent="خلصت "+ar(done)+" من "+ar(total)+" تمارين";
+    if(qi<QS.length-1){nextBtn.hidden=false}else{
+      nextBtn.hidden=false;nextBtn.textContent="شوف الدرس كله";
+    }
+  }
+  nextBtn.addEventListener("click",function(){
+    if(qi<QS.length-1){qi++;render();document.getElementById("q1").scrollIntoView({behavior:"smooth",block:"start"})}
+    else{document.getElementById("cards").scrollIntoView({behavior:"smooth",block:"start"})}
+  });
+  render();
+
+  /* ask */
+  var list=$("#mylist"),note=$("#emptyNote"),input=$("#askInput");
+  var KEY="designlab_questions_v1";
+  function load(){
+    var arr=[];
+    try{arr=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){arr=[]}
+    return Array.isArray(arr)?arr:[];
+  }
+  function paint(){
+    var arr=load();
+    list.innerHTML=arr.map(function(t){
+      return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17h.01"/><path d="M9.1 9a3 3 0 1 1 4.2 2.7c-.8.4-1.3 1.2-1.3 2.1v.2"/><circle cx="12" cy="12" r="9"/></svg><span></span></li>';
+    }).join("");
+    [].slice.call(list.children).forEach(function(li,i){li.querySelector("span").textContent=arr[i]});
+    note.hidden=arr.length>0;
+  }
+  function save(text){
+    text=text.trim();
+    if(!text)return false;
+    var arr=load();arr.unshift(text);arr=arr.slice(0,12);
+    try{localStorage.setItem(KEY,JSON.stringify(arr))}catch(e){}
+    paint();return true;
+  }
+  $("#askForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(save(input.value)){input.value="";toast("السؤال اتحفظ")}
+    else{input.focus();toast("اكتب السؤال الأول")}
+  });
+  [].slice.call(document.querySelectorAll(".sug")).forEach(function(b){
+    b.addEventListener("click",function(){input.value=b.textContent;input.focus()});
+  });
+  paint();
+
+  /* reveal */
+  var reveals=[].slice.call(document.querySelectorAll(".reveal"));
+  if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+    },{rootMargin:"0px 0px -8% 0px",threshold:.12});
+    reveals.forEach(function(el){io.observe(el)});
+  } else {reveals.forEach(function(el){el.classList.add("in")})}
+})();
+</script>
+</body>
+</html>
